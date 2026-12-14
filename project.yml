@@ -1,0 +1,35 @@
+name: QX30Scanner
+options:
+  bundleIdPrefix: com.yourname.qx30scanner
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""          # set your Apple Developer team ID in Xcode
+    TARGETED_DEVICE_FAMILY: "1,2" # iPhone + iPad
+
+targets:
+  QX30Scanner:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName: QX30 Scan
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # CoreBluetooth needs these usage strings or iOS kills the app:
+        NSBluetoothAlwaysUsageDescription: >-
+          Connects to your OBD2 adapter to read diagnostic data from the car.
+        NSBluetoothPeripheralUsageDescription: >-
+          Connects to your OBD2 adapter to read diagnostic data from the car.
